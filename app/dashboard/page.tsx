@@ -287,7 +287,6 @@ return ( <main className="min-h-screen bg-gray-100 p-6">
     <div className="flex items-center justify-between rounded-2xl bg-white p-6 shadow">
 
       <div>
-
       
 
         <h1 className="text-2xl font-bold">
@@ -298,10 +297,22 @@ return ( <main className="min-h-screen bg-gray-100 p-6">
           Welcome, {user.nama}
         </p>
 
+
       </div>
-
-      
-
+  <button
+    onClick={() =>
+      router.push('/upload')
+    }
+    className="
+      px-5
+      py-2
+      rounded-lg
+      bg-black
+      text-white
+    "
+  >
+    Upload
+  </button>
       <button
         onClick={logout}
         className="rounded-lg bg-red-500 px-4 py-2 text-white"

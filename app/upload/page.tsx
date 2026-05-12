@@ -8,8 +8,11 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 
+import { useRouter } from 'next/navigation';
+
 export default function UploadPage() {
 
+  const router = useRouter();
   const [file, setFile] =
     useState<File | null>(null);
 
@@ -99,19 +102,15 @@ const processUpload =
 
       if (result.success) {
 
-        alert(
+          alert(
+            `Upload completed
 
-          `Upload completed\n\nUpdated: ${result.updated}\nLUNAS: ${result.lunas}`
+        Updated: ${result.updated}
+        LUNAS: ${result.lunas}`
+          );
 
-        );
-
-        setPreview(null);
-
-        setFile(null);
-
-        setLembar([]);
-
-      } else {
+          router.push('/dashboard');
+        } else {
 
         alert(
           result.message
